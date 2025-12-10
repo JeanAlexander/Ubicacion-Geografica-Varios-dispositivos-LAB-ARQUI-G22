@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Créditos</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at center, #0b0b0b, #000000 70%);
+            color: #e7e7e7;
+            font-family: "Segoe UI", Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Fondos brillantes animados */
+        .glow {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: #0084ff55;
+            filter: blur(120px);
+            animation: m1 10s infinite alternate ease-in-out;
+        }
+
+        .glow2 {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: #7f00ff55;
+            filter: blur(120px);
+            animation: m2 14s infinite alternate ease-in-out;
+        }
+
+        @keyframes m1 {
+            from { top: 10%; left: 10%; }
+            to { top: 60%; left: 70%; }
+        }
+
+        @keyframes m2 {
+            from { bottom: 20%; right: 15%; }
+            to { bottom: 60%; right: 60%; }
+        }
+
+        /* Caja del contenido */
+        .box {
+            position: relative;
+            z-index: 5;
+            background: rgba(15, 15, 15, 0.7);
+            padding: 40px 50px;
+            border-radius: 15px;
+            border: 1px solid #1c1c1c;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 0 25px #000, inset 0 0 15px #111;
+            width: 420px;
+            text-align: center;
+            animation: appear 0.7s ease-out;
+        }
+
+        @keyframes appear {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: #00aaff;
+            text-shadow: 0 0 12px #0088ff;
+            margin-bottom: 20px;
+        }
+
+        .back {
+            display: inline-block;
+            padding: 10px 15px;
+            margin-bottom: 15px;
+            background: #111;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: 0.3s;
+            border: 1px solid #222;
+        }
+
+        .back:hover {
+            background: #0084ff;
+            box-shadow: 0 0 15px #0084ff;
+        }
+
+        ul {
+            text-align: left;
+            list-style: none;
+            padding-left: 0;
+            margin-top: 20px;
+        }
+
+        ul li {
+            padding: 8px 0;
+            font-size: 18px;
+        }
+
+        ul li::before {
+            content: "◆ ";
+            color: #00aaff;
+            text-shadow: 0 0 8px #00aaff;
+        }
+
+        p {
+            margin-top: 25px;
+            font-size: 14.5px;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="glow"></div>
+<div class="glow2"></div>
+
+<div class="box">
+
+    <a class="back" href="index.html">⬅ Volver</a>
+
+    <h1>Créditos</h1>
+
+    <h3>👨‍💻 Desarrollador Principal</h3>
+    <ul>
+        <li>Jean Alexander Arosquipa Ccama</li>
+    </ul>
+
+        <h3>👨‍💻 Desarrolladores</h3>
+    <ul>
+        <li>Choquecondo Quispe Sandro Ramiro</li>
+        <li>Chacon Flores Michael Ruben</li>
+        <li>Valdez Colquehuanca Jesús Ángel</li>
+    </ul>
+    <p>Proyecto Web de Ubicación en Tiempo Real — 2025</p>
+</div>
+
+</body>
+</html>

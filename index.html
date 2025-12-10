@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú Principal</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at center, #0d0d0d, #000000 70%);
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #e2e2e2;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Fondo animado tipo partículas suaves */
+        .glow {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: #0084ff55;
+            filter: blur(120px);
+            animation: move 12s infinite alternate ease-in-out;
+        }
+
+        .glow2 {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: #7a00ff55;
+            filter: blur(130px);
+            animation: move2 14s infinite alternate ease-in-out;
+        }
+
+        @keyframes move {
+            from { top: 10%; left: 15%; }
+            to { top: 60%; left: 70%; }
+        }
+
+        @keyframes move2 {
+            from { bottom: 20%; right: 10%; }
+            to { bottom: 60%; right: 60%; }
+        }
+
+        /* Caja del menú */
+        .menu {
+            position: relative;
+            z-index: 5;
+            padding: 40px 50px;
+            border-radius: 15px;
+            background: rgba(10, 10, 10, 0.75);
+            border: 1px solid #1b1b1b;
+            backdrop-filter: blur(8px);
+            text-align: center;
+            box-shadow: 0 0 25px #000, inset 0 0 15px #111;
+            animation: appear 0.8s ease-out;
+        }
+
+        @keyframes appear {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 26px;
+            margin-bottom: 25px;
+            color: #00aaff;
+            text-shadow: 0 0 12px #0099ff;
+        }
+
+        /* Botones */
+        a {
+            display: block;
+            margin: 14px 0;
+            padding: 14px;
+            width: 260px;
+            margin-left: auto;
+            margin-right: auto;
+
+            background: #101010;
+            border-radius: 8px;
+            color: white;
+            text-decoration: none;
+            font-size: 17px;
+
+            transition: 0.25s ease;
+            border: 1px solid #1f1f1f;
+            box-shadow: 0 0 10px #000 inset;
+        }
+
+        a:hover {
+            background: #0084ff;
+            box-shadow: 0 0 15px #0084ff, 0 0 25px #0084ff;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+<div class="glow2"></div>
+
+<div class="menu">
+    <h1>Menú Principal</h1>
+
+    <a href="mapa.html"> Ir al Mapa de Ubicaciones</a>
+    <a href="coordenadas.html"> Ver Coordenadas de Usuarios</a>
+    <a href="creditos.html"> Créditos</a>
+</div>
+
+</body>
+</html>

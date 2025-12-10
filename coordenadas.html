@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📍 Coordenadas de Usuarios</title>
+
+    <!-- jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <style>
+        /* Fondo general */
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at center, #0d0d0d, #000000 70%);
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #e2e2e2;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Glows animados */
+        .glow, .glow2 {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.7;
+            z-index: 0;
+        }
+
+        .glow {
+            width: 450px;
+            height: 450px;
+            background: #0084ff55;
+            animation: move 12s infinite alternate ease-in-out;
+        }
+
+        .glow2 {
+            width: 380px;
+            height: 380px;
+            background: #7a00ff55;
+            filter: blur(150px);
+            animation: move2 15s infinite alternate ease-in-out;
+        }
+
+        @keyframes move {
+            from { top: 10%; left: 10%; }
+            to { top: 60%; left: 70%; }
+        }
+
+        @keyframes move2 {
+            from { bottom: 20%; right: 15%; }
+            to { bottom: 65%; right: 60%; }
+        }
+
+        /* Contenedor principal */
+        .card {
+            position: relative;
+            z-index: 5;
+
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 35px 40px;
+
+            background: rgba(10, 10, 10, 0.75);
+            border: 1px solid #1b1b1b;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+
+            box-shadow: 0 0 25px #000, inset 0 0 25px #111;
+            animation: appear 0.7s ease-out;
+        }
+
+        @keyframes appear {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            margin-top: 0;
+            text-align: center;
+            font-size: 28px;
+            color: #00aaff;
+            text-shadow: 0 0 10px #0099ff;
+            margin-bottom: 25px;
+        }
+
+        /* Botones */
+        .back, .btn-pdf {
+            padding: 14px 18px;
+            background: #101010;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            border: 1px solid #1f1f1f;
+            box-shadow: 0 0 10px #000 inset;
+            transition: 0.25s ease;
+            cursor: pointer;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .back:hover, .btn-pdf:hover {
+            background: #0084ff;
+            transform: translateY(-3px);
+            box-shadow: 0 0 15px #0084ff, 0 0 25px #0084ff;
+        }
+
+        /* Tabla */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #0f0f0f99;
+            border-radius: 10px;
+            overflow: hidden;
+            backdrop-filter: blur(6px);
+        }
+
+        th {
+            background: #141414;
+            text-align: left;
+            padding: 14px;
+            color: #00aaff;
+            border-bottom: 2px solid #1f1f1f;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #1b1b1b;
+        }
+
+        tr:hover {
+            background: #111111aa;
+        }
+    </style>
+
+    <!-- Firebase -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-app.js";
+        import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyB2Jp8_HZ1qzAD41NvETR5iBDn5eZma4qI",
+            authDomain: "mapa-realtime-jean.firebaseapp.com",
+            databaseURL: "https://mapa-realtime-jean-default-rtdb.firebaseio.com/",
+            projectId: "mapa-realtime-jean",
+            storageBucket: "mapa-realtime-jean.firebasestorage.app",
+            messagingSenderId: "439925756332",
+            appId: "1:439925756332:web:5d32ec30e51de0f9ed2a09"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        const tabla = document.getElementById("tabla-body");
+        window.dataUsuarios = {};
+
+        onValue(ref(db, "usuarios"), (snap) => {
+            const data = snap.val() || {};
+            window.dataUsuarios = data;
+
+            tabla.innerHTML = "";
+
+            for (const user in data) {
+                const lat = data[user].lat;
+                const lon = data[user].lon;
+
+                const fila = `
+                    <tr>
+                        <td>${user}</td>
+                        <td>${lat.toFixed(6)}</td>
+                        <td>${lon.toFixed(6)}</td>
+                    </tr>
+                `;
+
+                tabla.innerHTML += fila;
+            }
+        });
+    </script>
+
+</head>
+<body>
+
+<!-- Glows animados -->
+<div class="glow"></div>
+<div class="glow2"></div>
+
+<div class="card">
+
+    <a class="back" href="index.html">⬅ Volver</a>
+    <button class="btn-pdf" onclick="descargarPDF()">📄 Descargar PDF</button>
+
+    <h1>📍 Coordenadas en Tiempo Real</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Usuario</th>
+                <th>Latitud</th>
+                <th>Longitud</th>
+            </tr>
+        </thead>
+        <tbody id="tabla-body"></tbody>
+    </table>
+
+</div>
+
+<script>
+    async function descargarPDF() {
+        const { jsPDF } = window.jspdf;
+
+        const pdf = new jsPDF();
+        pdf.setFontSize(16);
+        pdf.text("Reporte de Coordenadas", 10, 15);
+
+        let y = 30;
+        pdf.setFontSize(12);
+        pdf.text("Usuario           Latitud           Longitud", 10, 25);
+
+        const data = window.dataUsuarios;
+
+        for (const user in data) {
+            const lat = data[user].lat.toFixed(6);
+            const lon = data[user].lon.toFixed(6);
+
+            pdf.text(`${user}      ${lat}      ${lon}`, 10, y);
+            y += 10;
+
+            if (y > 275) {
+                pdf.addPage();
+                y = 20;
+            }
+        }
+
+        pdf.save("coordenadas_usuarios.pdf");
+    }
+</script>
+
+</body>
+</html>
